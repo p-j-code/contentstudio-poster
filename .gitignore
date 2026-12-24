@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Settings with secrets
+.env
+.env.*
+!.env.example
+
+# Pieces, logs and settings written while running
+content/
+*.log
+
+# Computer and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

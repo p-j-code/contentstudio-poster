@@ -1,0 +1,12 @@
+{
+  "id": "acme-chat-orders-01",
+  "content_id": "2026-01-18-chat-orders",
+  "title": "Orders that get lost in chat",
+  "format": "LINKEDIN_TEXT",
+  "pillar": "product",
+  "createdAt": "2026-01-17T06:30:00.000Z",
+  "cta_token": "chat_orders_01",
+  "captions": {
+    "linkedin": "Many small bakeries take cake orders in a chat app. It works until two people answer the same phone.\n\nA simple rule helps: an order counts only when it has a name, a date and a weight, and when it is in the shared list.\n\nref:chat_orders_01"
+  }
+}

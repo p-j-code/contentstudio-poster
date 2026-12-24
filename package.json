@@ -1,0 +1,25 @@
+{
+  "name": "contentstudio-poster",
+  "version": "0.1.0",
+  "description": "Approval dashboard and queue that publishes finished content to Instagram, Facebook, YouTube and LinkedIn",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "shared",
+    "services/*"
+  ],
+  "scripts": {
+    "test": "node --test \"**/*.test.js\"",
+    "validate": "node scripts/validate.js",
+    "start:dashboard": "node services/approval-ui/index.js",
+    "start:watcher": "node services/watcher/index.js",
+    "start:worker": "node services/queue-worker/index.js",
+    "start:refresher": "node services/token-refresher/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  }
+}

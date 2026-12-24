@@ -1,0 +1,17 @@
+# The Dockerfile copies what it needs by name. This keeps the rest out of the build context.
+node_modules
+**/node_modules
+**/*.test.js
+.env
+.env.*
+!.env.example
+content
+samples
+scripts
+test
+docs
+*.md
+.git
+.github
+docker-compose.yml
+Dockerfile

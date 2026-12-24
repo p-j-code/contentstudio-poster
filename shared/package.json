@@ -1,0 +1,11 @@
+{
+  "name": "@contentstudio/shared",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "main": "index.js",
+  "dependencies": {
+    "bullmq": "^4.15.0",
+    "redis": "^4.6.0"
+  }
+}

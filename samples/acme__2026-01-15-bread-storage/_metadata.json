@@ -1,0 +1,17 @@
+{
+  "id": "acme-bread-storage-01",
+  "content_id": "2026-01-15-bread-storage",
+  "title": "Three ways to keep bread fresh",
+  "format": "CAROUSEL",
+  "pillar": "education",
+  "createdAt": "2026-01-14T06:30:00.000Z",
+  "cta_token": "bread_storage_01",
+  "media": {
+    "images": ["slide-1.png", "slide-2.png", "slide-3.png", "slide-4.png"]
+  },
+  "captions": {
+    "instagram": "Fresh bread sells better, and most of the work happens after the oven.\n\n1. Let loaves cool fully before you pack them.\n2. Keep bread out of the fridge. It goes stale faster there.\n3. Write the bake time on every tray.\n\nWant the checklist for your shop? Send us this line:\nref:bread_storage_01\n\n#bakery #punebakery #breadbaking",
+    "facebook": "Fresh bread sells better, and most of the work happens after the oven. Three habits that help are in the pictures.\n\nWant the checklist for your shop? Send us this line:\nref:bread_storage_01",
+    "linkedin": "Small bakeries lose money on bread that goes stale before it is sold. Three habits that cost nothing are in the pictures.\n\nref:bread_storage_01"
+  }
+}

@@ -1,0 +1,84 @@
+# Runs everything: Redis and the four services. The settings come from .env.
+#
+# The services share one content folder. They run as user 1000, so on Linux the folder must
+# belong to that user.
+
+x-service: &service
+  build: .
+  image: contentstudio-poster
+  env_file: .env
+  restart: unless-stopped
+  depends_on:
+    redis:
+      condition: service_healthy
+  # Lets the containers reach a content factory or outreach agent that runs on this computer.
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - ${CONTENT_ROOT:-./content}:/content
+  logging: &logging
+    driver: json-file
+    options:
+      max-size: 5m
+      max-file: "3"
+
+x-environment: &environment
+  CONTENT_ROOT: /content
+  REDIS_URL: redis://redis:6379
+
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # Redis must never drop queue data to save memory: noeviction makes it refuse writes instead.
+    # The append-only file keeps the queue over a restart.
+    command: redis-server --maxmemory 128mb --maxmemory-policy noeviction --appendonly yes --appendfsync everysec
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - redis-data:/data
+    logging: *logging
+
+  watcher:
+    <<: *service
+    environment:
+      <<: *environment
+      SERVICE: watcher
+    mem_limit: 256m
+
+  queue-worker:
+    <<: *service
+    environment:
+      <<: *environment
+      SERVICE: queue-worker
+    mem_limit: 512m
+    # On shutdown the worker finishes the upload it is working on.
+    stop_grace_period: 6m
+
+  approval-ui:
+    <<: *service
+    environment:
+      <<: *environment
+      SERVICE: approval-ui
+      APPROVAL_UI_PORT: "4100"
+    # Only reachable from this computer. Put a proxy with TLS in front of it to open it up.
+    ports:
+      - "127.0.0.1:${APPROVAL_UI_PORT:-4100}:4100"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:4100/health"]
+      interval: 30s
+      timeout: 3s
+    mem_limit: 256m
+
+  token-refresher:
+    <<: *service
+    environment:
+      <<: *environment
+      SERVICE: token-refresher
+    mem_limit: 128m
+
+volumes:
+  redis-data:

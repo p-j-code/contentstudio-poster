@@ -1,0 +1,17 @@
+{
+  "name": "@contentstudio/queue-worker",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "main": "index.js",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@contentstudio/shared": "*",
+    "bullmq": "^4.15.0",
+    "dotenv": "^16.3.1",
+    "formdata-node": "^6.0.3",
+    "node-fetch": "^3.3.2",
+    "redis": "^4.6.0",
+    "sharp": "^0.35.6"
+  }
+}

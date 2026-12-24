@@ -1,0 +1,12 @@
+{
+  "id": "acme-closing-count-01",
+  "content_id": "2026-01-17-closing-count",
+  "title": "Count what is left at closing time",
+  "format": "SINGLE_IMAGE",
+  "pillar": "education",
+  "createdAt": "2026-01-16T06:30:00.000Z",
+  "cta_token": "closing_count_01",
+  "media": {
+    "images": ["image.png"]
+  }
+}
