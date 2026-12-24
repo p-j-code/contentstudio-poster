@@ -2,6 +2,8 @@
 
 The publishing part of ContentStudio, a set of three services for small-business marketing. It takes finished videos, images and texts, shows them to a person for approval, and posts the approved ones to Instagram, Facebook and YouTube. LinkedIn is built in too, but [does not work at the moment](#limits).
 
+The other two: the [content factory](https://github.com/p-j-code/contentstudio-factory), which makes the content, and the [outreach agent](https://github.com/p-j-code/contentstudio-outreach), which links new leads to posts.
+
 The sample setup is a made-up company, "Acme", selling software to independent bakeries in Pune. All names and texts in this repository are invented.
 
 > **It is safe to clone and run.** As shipped, `DRY_RUN` is on: a piece goes through every step, but nothing is sent to a social network, and you need no account.
